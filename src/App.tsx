@@ -1,0 +1,224 @@
+import { useEffect, useState } from "react";
+import { X } from "lucide-react";
+import bgImage from "./assets/bg.png";
+import portraitImage from "./assets/sakamoto.png";
+
+const NAV_LINKS = ["Work", "About", "Contact"];
+const SOCIAL_LINKS = [
+  { label: "GitHub", url: "https://github.com/LyraCS" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/gemilangromadhonaputra/" },
+  { label: "Instagram", url: "https://instagram.com/gemmii._" },
+];
+
+export default function App() {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  useEffect(() => {
+    document.title = "Lyra";
+  }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = drawerOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [drawerOpen]);
+
+  return (
+    <section className="relative h-[100dvh] w-full overflow-hidden bg-black">
+      {/* Background image */}
+      <img
+        src={bgImage}
+        alt=""
+        className="anim-fade-in absolute inset-0 h-full w-full object-cover"
+      />
+
+      {/* Header */}
+      <header className="absolute inset-x-0 top-0 z-30 flex items-start justify-between px-6 pt-6 sm:px-10 sm:pt-8">
+        <a
+          href="#"
+          className="anim-fade-up group relative flex items-center gap-2 font-display text-lg tracking-wide text-white transition-all duration-300 hover:tracking-[0.12em]"
+          style={{ animationDelay: "800ms" }}
+        >
+          <img
+            src="/sakamoto.jpeg"
+            alt=""
+            className="h-8 w-8 rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+          LYRA
+          <span className="absolute -bottom-1 left-0 h-px w-0 bg-white transition-all duration-300 group-hover:w-full" />
+        </a>
+
+        <div className="hidden items-start gap-16 sm:flex lg:gap-24">
+          <span
+            className="anim-fade-up font-mono text-sm text-black"
+            style={{ animationDelay: "900ms" }}
+          >
+            2026
+          </span>
+
+          <nav className="flex flex-col gap-0.5 font-mono text-sm text-black">
+            {NAV_LINKS.map((label, i) => (
+              <a
+                key={label}
+                href="#"
+                className="anim-fade-up relative w-fit transition-opacity duration-300 after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all after:duration-300 hover:opacity-70 hover:after:w-full"
+                style={{ animationDelay: `${1000 + i * 80}ms` }}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex flex-col gap-0.5 font-mono text-sm text-black">
+            {SOCIAL_LINKS.map((link) => (
+              <a
+                key={link.label}
+                href={link.url}
+                className="anim-fade-up relative w-fit transition-opacity duration-300 after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0 after:bg-current after:transition-all after:duration-300 hover:opacity-70 hover:after:w-full"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+
+        {/* Mobile hamburger */}
+        <button
+          type="button"
+          aria-label="Open menu"
+          onClick={() => setDrawerOpen(true)}
+          className="anim-fade-up relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5 sm:hidden"
+          style={{ animationDelay: "900ms" }}
+        >
+          <span className="h-[1.5px] w-6 bg-white" />
+          <span className="h-[1.5px] w-6 bg-white" />
+          <span className="h-[1.5px] w-6 bg-white" />
+        </button>
+      </header>
+
+      {/* Marquee */}
+      <div
+        className="anim-fade-up absolute inset-x-0 top-[16vh] z-10 overflow-hidden py-[4vh] sm:top-[14vh]"
+        style={{ animationDelay: "500ms" }}
+      >
+        <div className="marquee flex w-max whitespace-nowrap font-display text-[16vh] font-semibold leading-none tracking-tight text-white sm:text-[26vh]">
+          <span className="pr-[6vw]">LYRA - FRONTEND&nbsp;DEV</span>
+          <span className="pr-[6vw]">LYRA - FRONTEND&nbsp;DEV</span>
+        </div>
+      </div>
+
+      {/* Front portrait cutout, above marquee */}
+      <img
+        src={portraitImage}
+        alt="Portrait"
+        className="anim-rise-in pointer-events-none absolute inset-0 z-20 h-full w-full object-contain"
+      />
+
+      {/* Cream rule */}
+      <div className="anim-line absolute inset-x-6 bottom-[5.5rem] z-10 h-0.5 bg-white sm:inset-x-10 sm:bottom-28" />
+
+      {/* Footer */}
+      <footer className="absolute inset-x-0 bottom-0 z-30 flex items-end justify-between px-6 pb-5 font-display text-xs leading-relaxed text-white sm:z-10 sm:px-10 sm:pb-8 sm:text-base">
+        <div
+          className="anim-fade-up text-black font-semibold sm:text-white"
+          style={{ animationDelay: "1400ms" }}
+        >
+          <p>Frontend Developer</p>
+          <p>React &amp; Tailwind</p>
+          <p>Open For Hire</p>
+        </div>
+        <div
+          className="anim-fade-up text-right font-semibold text-black"
+          style={{ animationDelay: "1550ms" }}
+        >
+          <p>Currently accepting</p>
+          <p>freelance projects</p>
+          <p>and remote opportunities</p>
+        </div>
+      </footer>
+
+      {/* Mobile drawer backdrop */}
+      <div
+        onClick={() => setDrawerOpen(false)}
+        className={`fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-opacity duration-500 sm:hidden ${
+          drawerOpen ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
+
+      {/* Mobile drawer panel */}
+      <div
+        className={`fixed inset-y-0 right-0 z-40 w-[80%] max-w-sm bg-[#141414] px-8 py-10 transition-transform duration-[600ms] ease-[cubic-bezier(0.76,0,0.24,1)] sm:hidden ${
+          drawerOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <button
+          type="button"
+          aria-label="Close menu"
+          onClick={() => setDrawerOpen(false)}
+          className={`absolute right-6 top-6 z-50 text-white transition-all duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+            drawerOpen
+              ? "rotate-0 opacity-100 delay-300"
+              : "rotate-90 opacity-0"
+          }`}
+        >
+          <X size={26} strokeWidth={1.5} />
+        </button>
+
+        <div
+          className={`transition-all duration-500 ${
+            drawerOpen
+              ? "translate-y-0 opacity-100 delay-[250ms]"
+              : "translate-y-6 opacity-0"
+          }`}
+        >
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/70">
+            Site Index
+          </p>
+          <nav className="mt-4 flex flex-col gap-2">
+            {NAV_LINKS.map((label, i) => (
+              <a
+                key={label}
+                href="#"
+                className={`font-display text-4xl text-white transition-all duration-500 ${
+                  drawerOpen
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-6 opacity-0"
+                }`}
+                style={{ transitionDelay: `${300 + i * 80}ms` }}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <div
+          className={`mt-12 transition-all duration-500 ${
+            drawerOpen
+              ? "translate-y-0 opacity-100 delay-500"
+              : "translate-y-4 opacity-0"
+          }`}
+        >
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-white/70">
+            Find Me
+          </p>
+          <div className="mt-4 flex flex-wrap gap-4">
+            {SOCIAL_LINKS.map((link) => (
+              <a
+                key={link.label}
+                href={link.url}
+                className={`font-mono text-sm text-white transition-all duration-500 ${
+                  drawerOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+                }`}
+                style={{ transitionDelay: `${550 + SOCIAL_LINKS.indexOf(link) * 60}ms` }}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
