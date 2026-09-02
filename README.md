@@ -1,4 +1,4 @@
-# Lyra — Frontend Dev Hero
+# Lyra - Frontend Dev Hero
 
 A single-viewport, editorial portfolio hero built with **React + TypeScript + Vite + Tailwind CSS**.
 
