@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
-import bgImage from "./assets/bg.png";
-import bgMobileImage from "./assets/bg-mobile.png";
+import bgImage from "./assets/bg.webp";
+import bgMobileImage from "./assets/bg-mobile.webp";
 import portraitImage from "./assets/sakamoto.png";
 
 const NAV_LINKS = [
@@ -58,12 +58,12 @@ export default function App() {
         <img
           src={bgMobileImage}
           alt=""
-          className="anim-fade-in absolute inset-0 h-full w-full object-cover sm:hidden"
+          className="absolute inset-0 h-full w-full object-cover sm:hidden"
         />
         <img
           src={bgImage}
           alt=""
-          className="anim-fade-in absolute inset-0 hidden h-full w-full object-cover sm:block"
+          className="absolute inset-0 hidden h-full w-full object-cover sm:block"
         />
 
       {/* Header */}
