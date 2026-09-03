@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import bgImage from "./assets/bg.webp";
 import bgMobileImage from "./assets/bg-mobile.webp";
+import bgAboutImage from "./assets/bg-about-mobile.webp";
+import bgAboutDesktopImage from "./assets/bg-about.webp";
 import portraitImage from "./assets/sakamoto.png";
 
 const NAV_LINKS = [
   { label: "Work", href: "#work" },
-  { label: "About", href: "#" },
+  { label: "About", href: "#about" },
   { label: "Contact", href: "#" },
 ];
 const SOCIAL_LINKS = [
@@ -174,14 +176,14 @@ export default function App() {
       {/* Mobile drawer backdrop */}
       <div
         onClick={() => setDrawerOpen(false)}
-        className={`fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-opacity duration-500 sm:hidden ${
+        className={`fixed inset-0 z-40 bg-black/40 backdrop-blur-sm transition-opacity duration-500 ${
           drawerOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
 
       {/* Mobile drawer panel */}
       <div
-        className={`fixed inset-y-0 right-0 z-40 w-[80%] max-w-sm bg-[#141414] px-8 py-10 transition-transform duration-[600ms] ease-[cubic-bezier(0.76,0,0.24,1)] sm:hidden ${
+        className={`fixed inset-y-0 right-0 z-40 w-[80%] max-w-sm overflow-y-auto bg-[#141414] px-8 py-10 transition-transform duration-[600ms] ease-[cubic-bezier(0.76,0,0.24,1)] sm:w-full sm:max-w-none sm:px-16 sm:py-14 ${
           drawerOpen ? "translate-x-0" : "translate-x-full"
         }`}
       >
@@ -213,7 +215,7 @@ export default function App() {
               <a
                 key={link.label}
                 href={link.href}
-                className={`font-display text-4xl text-white transition-all duration-500 ${
+                className={`font-display text-4xl text-white transition-all duration-500 sm:text-6xl ${
                   drawerOpen
                     ? "translate-y-0 opacity-100"
                     : "translate-y-6 opacity-0"
@@ -254,6 +256,7 @@ export default function App() {
       </div>
       </section>
       <Work />
+      <About />
     </>
   );
 }
@@ -283,7 +286,7 @@ function Work() {
       <div
         className={`work-reveal ${inView ? "in-view" : ""}`}
       >
-        <div className="px-6 pt-24 sm:px-10 sm:pt-32">
+        <div className="px-6 pt-16 sm:px-10 sm:pt-20">
           <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-white/70">
             Work / Selected Projects
           </h2>
@@ -315,6 +318,82 @@ function Work() {
             </li>
           ))}
         </ul>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
+  const meta = [
+    { label: "Location", value: "Depok, Indonesia" },
+    { label: "Status", value: "Open for hire" },
+    { label: "Stack", value: "React · TypeScript · Tailwind CSS" },
+    { label: "Focus", value: "Frontend, UI/UX" },
+  ];
+
+  return (
+    <section
+      id="about"
+      ref={ref}
+      className="relative scroll-mt-8 overflow-hidden bg-[#efeee9] text-[#0a0a0a]"
+    >
+      <img
+        src={bgAboutImage}
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover sm:hidden"
+      />
+      <img
+        src={bgAboutDesktopImage}
+        alt=""
+        className="absolute inset-0 hidden h-full w-full object-cover sm:block"
+      />
+      <div className={`work-reveal relative ${inView ? "in-view" : ""}`}>
+        <div className="px-6 py-24 sm:px-10 sm:py-32">
+          <div className="grid gap-14 sm:grid-cols-5 sm:gap-12">
+            <div className="sm:col-span-3">
+              <p className="font-display text-3xl leading-tight tracking-tight sm:text-6xl">
+                “I build interfaces the way I&rsquo;d want to be haunted by them
+                — quiet, deliberate, hard to forget.”
+              </p>
+            </div>
+            <div className="sm:col-span-2">
+              <p className="text-base leading-relaxed text-[#0a0a0a]/80">
+                Frontend developer working mostly in React and Tailwind,
+                currently finishing a CS degree while building freelance and
+                portfolio work on the side. I care more about type, rhythm, and
+                restraint than component libraries — most of what I build starts
+                as a layout problem before it&rsquo;s ever a code problem.
+              </p>
+              <dl className="mt-10 space-y-3 font-mono text-xs uppercase tracking-[0.2em]">
+                {meta.map((m) => (
+                  <div key={m.label} className="flex justify-between gap-6">
+                    <dt className="text-[#0a0a0a]/50">{m.label}</dt>
+                    <dd className="text-right">{m.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
