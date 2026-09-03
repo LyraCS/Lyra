@@ -369,13 +369,13 @@ function About() {
       <div className={`work-reveal relative ${inView ? "in-view" : ""}`}>
         <div className="px-6 py-24 sm:px-10 sm:py-32">
           <div className="grid gap-14 sm:grid-cols-5 sm:gap-12">
-            <div className="sm:col-span-3">
+            <div className="about-col sm:col-span-3">
               <p className="font-display text-3xl leading-tight tracking-tight sm:text-6xl">
                 “I build interfaces the way I&rsquo;d want to be haunted by them
                 — quiet, deliberate, hard to forget.”
               </p>
             </div>
-            <div className="sm:col-span-2">
+            <div className="about-col sm:col-span-2">
               <p className="text-base leading-relaxed text-[#0a0a0a]/80">
                 Frontend developer working mostly in React and Tailwind,
                 currently finishing a CS degree while building freelance and
