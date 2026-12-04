@@ -35,9 +35,16 @@ export default function Menu({
   restoreFocusTick
 }) {
   const buttonRefs = useRef([]);
+  const tapTimerRef = useRef(null);
   const initiallyEnteredRef = useRef(entered);
   const prefersReduced = useReducedMotion();
-  const { isMobileLayout } = useDeviceMode();
+  const { isMobileLayout, isTouch } = useDeviceMode();
+
+  useEffect(() => {
+    return () => {
+      if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
+    };
+  }, []);
 
   const activeOption = MENU_OPTIONS[activeIndex] || MENU_OPTIONS[0];
   useGuide(
@@ -149,10 +156,10 @@ export default function Menu({
                   aria-label={`${opt.name}: ${opt.description}`}
                   aria-current={isSelected ? "true" : undefined}
                   onMouseEnter={() => {
-                    if (activeIndex !== index) onChangeIndex(index);
+                    if (!isTouch && activeIndex !== index) onChangeIndex(index);
                   }}
                   onFocus={() => {
-                    if (activeIndex !== index) onChangeIndex(index);
+                    if (!isTouch && activeIndex !== index) onChangeIndex(index);
                   }}
                   onClick={(e) => {
                     onChangeIndex(index);
@@ -160,7 +167,15 @@ export default function Menu({
                       e.clientX > 0 || e.clientY > 0
                         ? { x: e.clientX, y: e.clientY }
                         : getOptionOrigin(buttonRefs.current[index], index);
-                    onConfirm(index, origin);
+                    if (isTouch) {
+                      if (tapTimerRef.current) clearTimeout(tapTimerRef.current);
+                      tapTimerRef.current = setTimeout(() => {
+                        tapTimerRef.current = null;
+                        onConfirm(index, origin);
+                      }, 120);
+                    } else {
+                      onConfirm(index, origin);
+                    }
                   }}
                 />
 

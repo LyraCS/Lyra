@@ -145,7 +145,7 @@ export default function AboutSection({ origin, onClose, onNavSound }) {
       if (!start || !touch) return;
       const dx = start.x - touch.clientX;
       const dy = start.y - touch.clientY;
-      if (Math.abs(dy) < 44 || Math.abs(dy) <= Math.abs(dx) * 1.2) return;
+      if (Math.abs(dy) < 40 || Math.abs(dy) <= Math.abs(dx) * 1.2) return;
 
       const bodyEl = bodyRef.current;
       if (bodyEl && bodyEl.scrollHeight > bodyEl.clientHeight + 2) {

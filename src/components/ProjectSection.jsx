@@ -4,6 +4,7 @@ import { MOTION, capStagger } from "../config/motion";
 import { PROJECTS_BG_IMAGE } from "../data/assets";
 import { PROJECTS } from "../data/content";
 import { useGuide } from "../context/GuideContext";
+import { useDeviceMode } from "../hooks/useDeviceMode";
 import SectionShell from "./SectionShell";
 import WatermarkWord from "./WatermarkWord";
 
@@ -49,7 +50,9 @@ export default function ProjectSection({
   origin,
   onClose,
   onNavSound,
-  onConfirmSound
+  onConfirmSound,
+  onSublevelChange,
+  registerBackHandler
 }) {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [windowStart, setWindowStart] = useState(0);
@@ -58,7 +61,9 @@ export default function ProjectSection({
   const [announcement, setAnnouncement] = useState("");
   const rowRefs = useRef([]);
   const detailHeadingRef = useRef(null);
+  const touchStartRef = useRef(null);
   const prefersReduced = useReducedMotion();
+  const { isTouch } = useDeviceMode();
 
   const isDetail = viewMode === "detail";
   const project = PROJECTS[selectedIdx] || PROJECTS[0];
@@ -117,17 +122,27 @@ export default function ProjectSection({
       setSelectedIdx(targetIdx);
       setDetailRowIdx(0);
       setViewMode("detail");
+      onSublevelChange?.(true);
       setAnnouncement(`Opened ${target.name} details`);
       onConfirmSound();
     },
-    [selectedIdx, onConfirmSound]
+    [selectedIdx, onConfirmSound, onSublevelChange]
   );
 
-  const closeDetail = useCallback(() => {
-    setViewMode("list");
-    setAnnouncement(`Returned to project list, ${project?.name || ""} selected`);
-    onNavSound();
-  }, [project?.name, onNavSound]);
+  const closeDetail = useCallback(
+    (fromPopState = false) => {
+      setViewMode("list");
+      onSublevelChange?.(false, fromPopState);
+      setAnnouncement(`Returned to project list, ${project?.name || ""} selected`);
+      onNavSound();
+    },
+    [project?.name, onNavSound, onSublevelChange]
+  );
+
+  useEffect(() => {
+    registerBackHandler?.(isDetail ? (fromPop) => closeDetail(fromPop) : null);
+    return () => registerBackHandler?.(null);
+  }, [isDetail, closeDetail, registerBackHandler]);
 
   const switchDetailProject = useCallback(
     (delta) => {
@@ -325,7 +340,7 @@ export default function ProjectSection({
                       ease: prefersReduced ? MOTION.eases.fade : MOTION.eases.move
                     }}
                     onMouseEnter={() => {
-                      if (selectedIdx !== realIdx) selectProject(realIdx);
+                      if (!isTouch && selectedIdx !== realIdx) selectProject(realIdx);
                     }}
                     onFocus={() => {
                       if (selectedIdx !== realIdx) selectProject(realIdx);
@@ -379,6 +394,21 @@ export default function ProjectSection({
             <motion.div
               key={selectedIdx}
               className="p3r-proj-detail-layout"
+              onTouchStart={(e) => {
+                const t = e.touches?.[0];
+                if (t) touchStartRef.current = { x: t.clientX, y: t.clientY };
+              }}
+              onTouchEnd={(e) => {
+                const start = touchStartRef.current;
+                touchStartRef.current = null;
+                const t = e.changedTouches?.[0];
+                if (!start || !t) return;
+                const dx = start.x - t.clientX;
+                const dy = start.y - t.clientY;
+                if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+                  switchDetailProject(dx > 0 ? 1 : -1);
+                }
+              }}
               initial={prefersReduced ? { opacity: 0 } : { opacity: 0, x: MOTION.distances.contentSwapX }}
               animate={{
                 opacity: 1,
@@ -493,6 +523,42 @@ export default function ProjectSection({
                     >
                       {detailRows.map((row, idx) => {
                         const isRowSelected = idx === detailRowIdx;
+                        if (row.kind === "link" && row.url) {
+                          return (
+                            <a
+                              key={`${row.kind}-${row.name}`}
+                              href={row.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              role="option"
+                              aria-selected={isRowSelected}
+                              className={`p3r-proj-detail-row p3r-proj-detail-row--link ${isRowSelected ? "selected" : ""}`}
+                              onMouseEnter={() => {
+                                if (!isTouch && detailRowIdx !== idx) {
+                                  setDetailRowIdx(idx);
+                                  onNavSound();
+                                }
+                              }}
+                              onFocus={() => {
+                                if (detailRowIdx !== idx) {
+                                  setDetailRowIdx(idx);
+                                  onNavSound();
+                                }
+                              }}
+                              onClick={() => {
+                                setDetailRowIdx(idx);
+                                onConfirmSound();
+                              }}
+                            >
+                              <span>{row.name}</span>
+                              {isTouch && (
+                                <span className="p3r-proj-link-arrow" aria-hidden="true">
+                                  {" "}↗
+                                </span>
+                              )}
+                            </a>
+                          );
+                        }
                         return (
                           <button
                             key={`${row.kind}-${row.name}`}
@@ -501,7 +567,7 @@ export default function ProjectSection({
                             aria-selected={isRowSelected}
                             className={`p3r-proj-detail-row ${isRowSelected ? "selected" : ""}`}
                             onMouseEnter={() => {
-                              if (detailRowIdx !== idx) {
+                              if (!isTouch && detailRowIdx !== idx) {
                                 setDetailRowIdx(idx);
                                 onNavSound();
                               }
@@ -514,10 +580,6 @@ export default function ProjectSection({
                             }}
                             onClick={() => {
                               setDetailRowIdx(idx);
-                              if (row.kind === "link" && row.url) {
-                                onConfirmSound();
-                                window.open(row.url, "_blank", "noopener,noreferrer");
-                              }
                             }}
                           >
                             {row.name}

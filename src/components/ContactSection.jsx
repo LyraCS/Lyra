@@ -4,6 +4,7 @@ import { MOTION, capStagger } from "../config/motion";
 import { CONTACT_BG_IMAGE } from "../data/assets";
 import { CONTACT } from "../data/content";
 import { useGuide } from "../context/GuideContext";
+import { useDeviceMode } from "../hooks/useDeviceMode";
 import SectionShell from "./SectionShell";
 
 export default function ContactSection({
@@ -14,6 +15,7 @@ export default function ContactSection({
   const [selectedIdx, setSelectedIdx] = useState(0);
   const linkRefs = useRef([]);
   const prefersReduced = useReducedMotion();
+  const { isTouch } = useDeviceMode();
   const activeCount = CONTACT.items.length;
 
   useEffect(() => {
@@ -163,7 +165,9 @@ export default function ContactSection({
                     delay: prefersReduced ? 0 : MOTION.stagger.baseDelay + capStagger(idx),
                     ease: prefersReduced ? MOTION.eases.fade : MOTION.eases.move
                   }}
-                  onMouseEnter={() => selectRow(idx)}
+                  onMouseEnter={() => {
+                    if (!isTouch) selectRow(idx);
+                  }}
                   onFocus={() => selectRow(idx)}
                 >
                   <div

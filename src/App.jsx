@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, MotionConfig } from "framer-motion";
 import { MENU_OPTIONS } from "./data/content";
 import { MOBILE_BG_MEDIA } from "./data/assets";
@@ -58,8 +58,15 @@ export default function App() {
   const [transitionOrigin, setTransitionOrigin] = useState(null);
   const [restoreFocusTick, setRestoreFocusTick] = useState(0);
 
-  const { isMobileLayout, isSaveData } = useDeviceMode();
+  const { isMobileLayout, isTouch, isSaveData } = useDeviceMode();
   const { isMuted, toggleMute, playNav, playConfirm, playClose, playMenuEnter } = useSound();
+  const sublevelBackRef = useRef(null);
+  const historyDepthRef = useRef(0);
+  const ignoringPopRef = useRef(false);
+
+  const registerSublevelBack = useCallback((fn) => {
+    sublevelBackRef.current = fn;
+  }, []);
 
   const handleLoadingComplete = useCallback(() => {
     setIsLoaded(true);
@@ -81,15 +88,72 @@ export default function App() {
       playConfirm();
       setTransitionOrigin(origin || getOptionOrigin(null, index));
       setActiveSection(opt.id);
+      if (isTouch && typeof window !== "undefined") {
+        window.history.pushState({ p3rLevel: 1, section: opt.id }, "");
+        historyDepthRef.current = 1;
+      }
     },
-    [playConfirm]
+    [playConfirm, isTouch]
   );
 
-  const handleCloseSection = useCallback(() => {
-    playClose();
-    setActiveSection(null);
-    setRestoreFocusTick((t) => t + 1);
-  }, [playClose]);
+  const handleCloseSection = useCallback(
+    (fromPopState = false) => {
+      playClose();
+      setActiveSection(null);
+      setRestoreFocusTick((t) => t + 1);
+      if (!fromPopState && isTouch && historyDepthRef.current > 0 && typeof window !== "undefined") {
+        ignoringPopRef.current = true;
+        historyDepthRef.current = Math.max(0, historyDepthRef.current - 1);
+        window.history.back();
+      }
+    },
+    [playClose, isTouch]
+  );
+
+  const handleSublevelChange = useCallback(
+    (enteredSublevel, fromPopState = false) => {
+      if (!isTouch || typeof window === "undefined") return;
+      if (enteredSublevel) {
+        if (historyDepthRef.current < 2) {
+          window.history.pushState({ p3rLevel: 2, section: activeSection }, "");
+          historyDepthRef.current = 2;
+        }
+      } else if (!fromPopState && historyDepthRef.current > 1) {
+        ignoringPopRef.current = true;
+        historyDepthRef.current = 1;
+        window.history.back();
+      }
+    },
+    [isTouch, activeSection]
+  );
+
+  const handleBackAction = useCallback(() => {
+    if (sublevelBackRef.current) {
+      sublevelBackRef.current(false);
+    } else {
+      handleCloseSection(false);
+    }
+  }, [handleCloseSection]);
+
+  useEffect(() => {
+    if (!isTouch || typeof window === "undefined") return undefined;
+    const onPopState = () => {
+      if (ignoringPopRef.current) {
+        ignoringPopRef.current = false;
+        return;
+      }
+      if (historyDepthRef.current > 0) {
+        historyDepthRef.current -= 1;
+      }
+      if (sublevelBackRef.current) {
+        sublevelBackRef.current(true);
+      } else if (activeSection) {
+        handleCloseSection(true);
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [isTouch, activeSection, handleCloseSection]);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -173,6 +237,8 @@ export default function App() {
                 onClose={handleCloseSection}
                 onNavSound={playNav}
                 onConfirmSound={playConfirm}
+                onSublevelChange={handleSublevelChange}
+                registerBackHandler={registerSublevelBack}
               />
             )}
 
@@ -184,6 +250,8 @@ export default function App() {
                 onClose={handleCloseSection}
                 onNavSound={playNav}
                 onConfirmSound={playConfirm}
+                onSublevelChange={handleSublevelChange}
+                registerBackHandler={registerSublevelBack}
               />
             )}
 
@@ -206,6 +274,18 @@ export default function App() {
             )}
           </AnimatePresence>
         </Suspense>
+
+        {isLoaded && activeSection && (isTouch || isMobileLayout) && (
+          <button
+            type="button"
+            className="p3r-mobile-back-btn"
+            onClick={handleBackAction}
+            aria-label="Back one level"
+          >
+            <span aria-hidden="true">←</span>
+            <span>Back</span>
+          </button>
+        )}
 
         {isLoaded && <GuideBar isMuted={isMuted} onToggleMute={toggleMute} />}
       </GuideProvider>

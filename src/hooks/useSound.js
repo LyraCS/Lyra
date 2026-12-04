@@ -59,19 +59,15 @@ export function useSound() {
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
 
-    Object.entries(SFX_SOURCES).forEach(([key, url]) => {
-      if (!preloadedRef.current[key]) {
-        const audio = new Audio(url);
-        audio.preload = "auto";
-        audio.load();
-        preloadedRef.current[key] = audio;
-      }
-    });
-
-    loadBuffers();
-
     const unlock = () => {
       unlockedRef.current = true;
+      Object.entries(SFX_SOURCES).forEach(([key, url]) => {
+        if (!preloadedRef.current[key]) {
+          const audio = new Audio(url);
+          audio.preload = "auto";
+          preloadedRef.current[key] = audio;
+        }
+      });
       const ctx = getContext();
       if (ctx && ctx.state === "suspended") {
         ctx.resume().catch(() => {});
@@ -152,7 +148,7 @@ export function useSound() {
   const playClose = useCallback(() => playSfx("close", 0.75), [playSfx]);
 
   const playMenuEnter = useCallback(() => {
-    if (isMuted || typeof window === "undefined") return;
+    if (isMuted || typeof window === "undefined" || !unlockedRef.current) return;
 
     const ctx = getContext();
     const buffer = buffersRef.current.menuEnter;

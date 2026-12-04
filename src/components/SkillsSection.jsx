@@ -4,6 +4,7 @@ import { MOTION, capStagger } from "../config/motion";
 import { SKILLS_BG_IMAGE } from "../data/assets";
 import { SKILL_GROUPS, SKILL_TABS } from "../data/content";
 import { useGuide } from "../context/GuideContext";
+import { useDeviceMode } from "../hooks/useDeviceMode";
 import SectionShell from "./SectionShell";
 import SkillIcon from "./SkillIcon";
 
@@ -35,7 +36,9 @@ export default function SkillsSection({
   origin,
   onClose,
   onNavSound,
-  onConfirmSound
+  onConfirmSound,
+  onSublevelChange,
+  registerBackHandler
 }) {
   const validInitialTab = SKILL_TABS.some((t) => t.id === initialTab)
     ? initialTab
@@ -59,6 +62,7 @@ export default function SkillsSection({
   const listRef = useRef(null);
   const lastPointerRef = useRef(null);
   const prefersReduced = useReducedMotion();
+  const { isTouch } = useDeviceMode();
 
   const isListFocus = focusZone === "list";
   const activeTabIdx = Math.max(
@@ -157,6 +161,7 @@ export default function SkillsSection({
       }
       setSelectedIdx(safeSkillIdx);
       setFocusZone("list");
+      onSublevelChange?.(true);
       const skill = targetGroup.skills[safeSkillIdx];
       if (skill) {
         setAnnouncement(
@@ -165,11 +170,11 @@ export default function SkillsSection({
       }
       onConfirmSound();
     },
-    [activeTab, group, onConfirmSound]
+    [activeTab, group, onConfirmSound, onSublevelChange]
   );
 
   const returnToRoster = useCallback(
-    (tabId = activeTab) => {
+    (tabId = activeTab, fromPopState = false) => {
       const targetIdx = SKILL_GROUPS.findIndex((g) => g.id === tabId);
       const targetGroup = SKILL_GROUPS[targetIdx] || group;
       if (tabId !== activeTab) {
@@ -179,13 +184,19 @@ export default function SkillsSection({
         if (listRef.current) listRef.current.scrollTop = 0;
       }
       setFocusZone("roster");
+      onSublevelChange?.(false, fromPopState);
       setAnnouncement(
         `Category ${targetIdx + 1} of ${SKILL_GROUPS.length}, ${targetGroup.title}, ${targetGroup.skills.length} skills`
       );
       onNavSound();
     },
-    [activeTab, group, onNavSound]
+    [activeTab, group, onNavSound, onSublevelChange]
   );
+
+  useEffect(() => {
+    registerBackHandler?.(isListFocus ? (fromPop) => returnToRoster(activeTab, fromPop) : null);
+    return () => registerBackHandler?.(null);
+  }, [isListFocus, activeTab, returnToRoster, registerBackHandler]);
 
   const prevTab = useCallback(() => {
     const idx = SKILL_TABS.findIndex((t) => t.id === activeTab);
@@ -343,14 +354,20 @@ export default function SkillsSection({
                   }
                 }}
                 onPointerMove={(e) => {
-                  if (!hasPointerMoved(e)) return;
+                  if (isTouch || e.pointerType !== "mouse" || !hasPointerMoved(e)) return;
                   if (isListFocus) {
                     returnToRoster(cat.id);
                   } else if (cat.id !== activeTab) {
                     switchTab(cat.id);
                   }
                 }}
-                onClick={() => enterListFocus(cat.id, 0)}
+                onClick={() => {
+                  if (isTouch && isListFocus) {
+                    returnToRoster(cat.id);
+                  } else {
+                    enterListFocus(cat.id, 0);
+                  }
+                }}
               >
                 <span className="p3r-roster-frame">
                   <span className="p3r-roster-inner">
@@ -461,7 +478,7 @@ export default function SkillsSection({
                           aria-selected={isSelected}
                           className={`p3r-skill-row ${isSelected ? "selected" : ""}`}
                           onPointerMove={(e) => {
-                            if (!hasPointerMoved(e)) return;
+                            if (isTouch || e.pointerType !== "mouse" || !hasPointerMoved(e)) return;
                             if (!isListFocus) {
                               enterListFocus(activeTab, idx);
                             } else if (idx !== selectedIdx) {
