@@ -28,6 +28,10 @@
 
 :root {
   --motion-scale: 1;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
   --color-fg: #ffffff;
   --color-bg: #015fcc;
   --color-bg-dark: #031f64;
@@ -146,12 +150,17 @@
   padding: 0;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 html,
 body,
 #root {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  overflow-x: hidden;
   background-color: #001233;
   color: var(--color-fg);
   font-family: var(--font-display);
@@ -162,6 +171,8 @@ body,
 button,
 a[href] {
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 :where(button, a[href]):focus-visible {
@@ -176,6 +187,8 @@ a[href] {
   position: relative;
   width: 100vw;
   height: 100vh;
+  height: 100svh;
+  height: 100dvh;
   overflow: hidden;
   background-color: transparent;
   isolation: isolate;
@@ -2561,6 +2574,8 @@ a[href] {
 
   .p3r-slink-screen {
     overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
   }
 
@@ -2753,6 +2768,7 @@ a[href] {
   .p3r-skill-list-scroll {
     --skill-row-h: 44px;
     max-height: 44vh;
+    overscroll-behavior: contain;
   }
 
   .p3r-skill-scrollbar {
@@ -2806,6 +2822,7 @@ a[href] {
     gap: 0.65rem;
     padding: 0.9rem 1rem 6.2rem 1rem;
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .p3r-about-quest-visual {
@@ -2819,7 +2836,7 @@ a[href] {
   }
 
   .p3r-about-quest-panel {
-    position: fixed;
+    position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
@@ -2951,6 +2968,7 @@ a[href] {
     width: 100%;
     flex: 1 1 auto;
     overflow-y: auto;
+    overscroll-behavior: contain;
     pointer-events: auto;
     padding: 0.45rem 0.25rem;
   }
@@ -3717,6 +3735,7 @@ a[href] {
     padding: 1rem 0.85rem 6.8rem;
     height: auto;
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .p3r-proj-detail-header {
