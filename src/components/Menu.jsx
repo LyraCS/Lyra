@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { MOTION, capStagger } from "../config/motion";
 import { MENU_OPTIONS, PROFILE } from "../data/content";
 import { useGuide } from "../context/GuideContext";
+import { useDeviceMode } from "../hooks/useDeviceMode";
 
 const SELECTOR_PATH = "M 24.853754, 93.31573 135.14625, 49.684266 114.14751, 97.331142 Z";
 const SELECTOR_BG_PATH = "M 12.7428765,95.50088 144.25712,47.499123 116.75625,95.465764 Z";
@@ -36,6 +37,7 @@ export default function Menu({
   const buttonRefs = useRef([]);
   const initiallyEnteredRef = useRef(entered);
   const prefersReduced = useReducedMotion();
+  const { isMobileLayout } = useDeviceMode();
 
   const activeOption = MENU_OPTIONS[activeIndex] || MENU_OPTIONS[0];
   useGuide(
@@ -165,13 +167,15 @@ export default function Menu({
                 <svg
                   width="950"
                   height="200"
-                  viewBox="0 0 950 200"
+                  viewBox={isMobileLayout ? "210 42 530 120" : "0 0 950 200"}
                   xmlns="http://www.w3.org/2000/svg"
                   className="option-svg"
                   aria-hidden="true"
-                  style={{
-                    transform: `translate(0px, ${opt.offsetY}px) rotate(${opt.rotation}deg)`
-                  }}
+                  style={
+                    isMobileLayout
+                      ? undefined
+                      : { transform: `translate(0px, ${opt.offsetY}px) rotate(${opt.rotation}deg)` }
+                  }
                 >
                   <defs>
                     <mask
