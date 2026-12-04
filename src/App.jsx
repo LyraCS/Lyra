@@ -1,7 +1,9 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, MotionConfig } from "framer-motion";
 import { MENU_OPTIONS } from "./data/content";
+import { MOBILE_BG_MEDIA } from "./data/assets";
 import { GuideProvider } from "./context/GuideContext";
+import { useDeviceMode } from "./hooks/useDeviceMode";
 import { useSound } from "./hooks/useSound";
 import bgIntroMp4 from "./assets/bg-intro.mp4";
 import bgLoopMp4 from "./assets/bg-loop.mp4";
@@ -10,10 +12,11 @@ import BackgroundVideo from "./components/BackgroundVideo";
 import GuideBar from "./components/GuideBar";
 import LoadingScreen from "./components/LoadingScreen";
 import Menu, { getOptionOrigin } from "./components/Menu";
-import ProjectSection from "./components/ProjectSection";
-import SkillsSection from "./components/SkillsSection";
-import AboutSection from "./components/AboutSection";
-import ContactSection from "./components/ContactSection";
+
+const ProjectSection = lazy(() => import("./components/ProjectSection"));
+const SkillsSection = lazy(() => import("./components/SkillsSection"));
+const AboutSection = lazy(() => import("./components/AboutSection"));
+const ContactSection = lazy(() => import("./components/ContactSection"));
 
 function parseInitialParams() {
   if (typeof window === "undefined") {
@@ -55,6 +58,7 @@ export default function App() {
   const [transitionOrigin, setTransitionOrigin] = useState(null);
   const [restoreFocusTick, setRestoreFocusTick] = useState(0);
 
+  const { isMobileLayout, isSaveData } = useDeviceMode();
   const { isMuted, toggleMute, playNav, playConfirm, playClose, playMenuEnter } = useSound();
 
   const handleLoadingComplete = useCallback(() => {
@@ -137,11 +141,13 @@ export default function App() {
 
         <main className="p3r-main">
           <BackgroundVideo
-            introMp4={bgIntroMp4}
-            mp4={bgLoopMp4}
-            poster={bgPoster}
+            introMp4={isMobileLayout ? MOBILE_BG_MEDIA.introMp4 : bgIntroMp4}
+            mp4={isMobileLayout ? MOBILE_BG_MEDIA.loopMp4 : bgLoopMp4}
+            poster={isMobileLayout ? MOBILE_BG_MEDIA.poster : bgPoster}
             entered={isLoaded}
             paused={Boolean(activeSection)}
+            isMobile={isMobileLayout}
+            isSaveData={isSaveData}
             onIntroStart={playMenuEnter}
           />
 
@@ -158,46 +164,48 @@ export default function App() {
           />
         </main>
 
-        <AnimatePresence mode="popLayout">
-          {activeSection === "project" && (
-            <ProjectSection
-              key="project"
-              origin={transitionOrigin}
-              onClose={handleCloseSection}
-              onNavSound={playNav}
-              onConfirmSound={playConfirm}
-            />
-          )}
+        <Suspense fallback={null}>
+          <AnimatePresence mode="popLayout">
+            {activeSection === "project" && (
+              <ProjectSection
+                key="project"
+                origin={transitionOrigin}
+                onClose={handleCloseSection}
+                onNavSound={playNav}
+                onConfirmSound={playConfirm}
+              />
+            )}
 
-          {activeSection === "skills" && (
-            <SkillsSection
-              key="skills"
-              initialTab={initial.tab}
-              origin={transitionOrigin}
-              onClose={handleCloseSection}
-              onNavSound={playNav}
-              onConfirmSound={playConfirm}
-            />
-          )}
+            {activeSection === "skills" && (
+              <SkillsSection
+                key="skills"
+                initialTab={initial.tab}
+                origin={transitionOrigin}
+                onClose={handleCloseSection}
+                onNavSound={playNav}
+                onConfirmSound={playConfirm}
+              />
+            )}
 
-          {activeSection === "about" && (
-            <AboutSection
-              key="about"
-              origin={transitionOrigin}
-              onClose={handleCloseSection}
-              onNavSound={playNav}
-            />
-          )}
+            {activeSection === "about" && (
+              <AboutSection
+                key="about"
+                origin={transitionOrigin}
+                onClose={handleCloseSection}
+                onNavSound={playNav}
+              />
+            )}
 
-          {activeSection === "contact" && (
-            <ContactSection
-              key="contact"
-              origin={transitionOrigin}
-              onClose={handleCloseSection}
-              onNavSound={playNav}
-            />
-          )}
-        </AnimatePresence>
+            {activeSection === "contact" && (
+              <ContactSection
+                key="contact"
+                origin={transitionOrigin}
+                onClose={handleCloseSection}
+                onNavSound={playNav}
+              />
+            )}
+          </AnimatePresence>
+        </Suspense>
 
         {isLoaded && <GuideBar isMuted={isMuted} onToggleMute={toggleMute} />}
       </GuideProvider>

@@ -548,6 +548,8 @@ export default function ProjectSection({
                         <img
                           src={src}
                           alt={`${project.name} screenshot ${idx + 1}`}
+                          loading="lazy"
+                          decoding="async"
                           className="p3r-proj-screen-img"
                         />
                       </div>

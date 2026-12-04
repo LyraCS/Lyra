@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { MOTION } from "../config/motion";
+import { PROFILE_PHOTO_480 } from "../data/assets";
 
 export default function PhotoFrame({ photo, className = "" }) {
   const [hasError, setHasError] = useState(false);
@@ -79,6 +80,8 @@ export default function PhotoFrame({ photo, className = "" }) {
       >
         <img
           src={photo.src}
+          srcSet={`${PROFILE_PHOTO_480} 480w, ${photo.src} 720w`}
+          sizes="(max-width: 1024px) 220px, 20vw"
           alt=""
           width={photo.width || 720}
           height={photo.height || 960}

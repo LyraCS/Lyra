@@ -30,8 +30,8 @@ export function scaleSpring({ stiffness, damping, mass = 1 }) {
   };
 }
 
-export function capStagger(index, stepSec = MOTION.stagger.item) {
-  return Math.min(index * stepSec, MOTION.stagger.maxTotal);
+export function capStagger(index, stepSec = MOTION.stagger.item, maxTotal = MOTION.stagger.maxTotal) {
+  return Math.min(index * stepSec, maxTotal);
 }
 
 export const MOTION = {
@@ -109,3 +109,46 @@ export const MOTION = {
     fadeEase: [0, 0, 0.2, 1]
   }
 };
+
+export const MOBILE_MOTION = {
+  ...MOTION,
+  durations: {
+    ...MOTION.durations,
+    enter: scaleDuration(0.24),
+    exit: scaleDuration(0.18),
+    select: scaleDuration(0.16),
+    swapOut: scaleDuration(0.11),
+    swapIn: scaleDuration(0.18),
+    loadingExit: scaleDuration(0.24)
+  },
+  stagger: {
+    ...MOTION.stagger,
+    item: scaleDuration(0.03),
+    aboutSection: scaleDuration(0.03),
+    maxTotal: scaleDuration(0.15),
+    baseDelay: scaleDuration(0.03),
+    watermarkDelay: scaleDuration(0.04)
+  },
+  distances: {
+    ...MOTION.distances,
+    menuEnterX: 22,
+    panelEnterX: 42,
+    panelEnterY: 9,
+    skillListEnterX: 18,
+    skillListExitX: -10,
+    contentSwapY: 8,
+    contentSwapX: 10,
+    guideSwapX: 6,
+    watermarkSlide: 14,
+    rosterActiveX: 6,
+    cardActiveX: 10,
+    contactEnterX: -48,
+    contactEnterRotate: -3,
+    contactRestRotate: 0,
+    contactSkewX: 0
+  }
+};
+
+export function getMotion(isMobile) {
+  return isMobile ? MOBILE_MOTION : MOTION;
+}

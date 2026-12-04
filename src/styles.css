@@ -238,6 +238,13 @@ a[href] {
   filter: brightness(1.14) contrast(1.06) saturate(1.18);
 }
 
+.bg-video-poster--visible {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .bg-video-overlay {
   position: absolute;
   inset: 0;
@@ -2532,6 +2539,46 @@ a[href] {
 /* --------------------------------------------------------------------------
    Mobile & Touch Fallback (Replaces original "Not Supported" blocker)
    -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  :root {
+    --font-display: "Montserrat", sans-serif;
+    --font-condensed: "Barlow Condensed", "Montserrat", sans-serif;
+    --font-poppins: "Poppins", sans-serif;
+  }
+
+  .bg-video-media,
+  .bg-video-poster {
+    object-position: 22% 55%;
+    background-position: 22% 55%;
+    filter: none;
+  }
+
+  .slink-bg--skill .slink-bg-video {
+    object-position: 52% 48%;
+  }
+
+  .slink-bg--about .slink-bg-video {
+    object-position: 70% 62%;
+  }
+
+  .slink-bg--project .slink-bg-video {
+    object-position: 68% 42%;
+  }
+
+  .slink-bg--contact .slink-bg-video {
+    object-position: 72% 52%;
+  }
+
+  .slink-card,
+  .slink-card.active,
+  .p3r-roster-frame,
+  .p3r-proj-bar,
+  .p3r-proj-header-card-wrap,
+  .option-item:has(.option-hitbox:focus-visible) .option-svg {
+    filter: none !important;
+  }
+}
+
 @media (max-width: 1023px) {
   .p3r-loading-screen {
     padding: 2rem 1.5rem;
@@ -3703,6 +3750,46 @@ a[href] {
 
 .p3r-proj-mobile-back {
   display: none;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --font-display: "Montserrat", sans-serif;
+    --font-condensed: "Barlow Condensed", "Montserrat", sans-serif;
+    --font-poppins: "Poppins", sans-serif;
+  }
+
+  .bg-video-media,
+  .bg-video-poster {
+    object-position: 22% 55%;
+    background-position: 22% 55%;
+    filter: none;
+  }
+
+  .slink-bg--skill .slink-bg-video {
+    object-position: 52% 48%;
+  }
+
+  .slink-bg--about .slink-bg-video {
+    object-position: 70% 62%;
+  }
+
+  .slink-bg--project .slink-bg-video {
+    object-position: 68% 42%;
+  }
+
+  .slink-bg--contact .slink-bg-video {
+    object-position: 72% 52%;
+  }
+
+  .slink-card,
+  .slink-card.active,
+  .p3r-roster-frame,
+  .p3r-proj-bar,
+  .p3r-proj-header-card-wrap,
+  .option-item:has(.option-hitbox:focus-visible) .option-svg {
+    filter: none !important;
+  }
 }
 
 @media (max-width: 1023px) {
