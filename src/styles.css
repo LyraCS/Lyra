@@ -3915,6 +3915,8 @@ a[href] {
 }
 
 .p3r-proj-detail-row:focus-visible {
+  outline: 3px solid #16cffb;
+  outline-offset: 2px;
   box-shadow: 0 0 0 2px var(--proj-cyan-backing);
 }
 
@@ -4236,6 +4238,16 @@ a[href] {
   border-radius: 9999px;
   background: rgba(2, 12, 44, 0.78);
   gap: 0.45rem;
+}
+
+.p3r-touch-hud-btn:focus-visible {
+  outline: 3px solid #16cffb;
+  outline-offset: 3px;
+}
+
+.p3r-mobile-back-btn:focus-visible {
+  outline: 3px solid #16cffb;
+  outline-offset: 3px;
 }
 
 .p3r-proj-link-arrow {
