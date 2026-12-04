@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.mobile-audit/
+.DS_Store
+video/
+reference/
+*.log
