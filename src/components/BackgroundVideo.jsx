@@ -117,7 +117,7 @@ export default function BackgroundVideo({
           muted
           playsInline
           preload="auto"
-          poster={poster}
+          poster={isMobile ? poster : undefined}
           onPlaying={notifyIntroStart}
           onEnded={switchToLoopVideo}
           onError={() => {

@@ -148,7 +148,11 @@ export default function AboutSection({ origin, onClose, onNavSound }) {
       if (Math.abs(dy) < 40 || Math.abs(dy) <= Math.abs(dx) * 1.2) return;
 
       const bodyEl = bodyRef.current;
-      if (bodyEl && bodyEl.scrollHeight > bodyEl.clientHeight + 2) {
+      if (
+        bodyEl &&
+        bodyEl.contains(e.target) &&
+        bodyEl.scrollHeight > bodyEl.clientHeight + 2
+      ) {
         const atTop = bodyEl.scrollTop <= 1;
         const atBottom = bodyEl.scrollTop + bodyEl.clientHeight >= bodyEl.scrollHeight - 1;
         if ((dy > 0 && !atBottom) || (dy < 0 && !atTop)) return;

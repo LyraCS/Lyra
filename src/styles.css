@@ -2,28 +2,30 @@
    Persona 3 Reload Style Portfolio - Measured Tokens, Layout & Responsive Fallback
    ========================================================================== */
 
-@font-face {
-  font-family: "Rodin Pro";
-  src: url("./assets/fonts/RodinPro-DB.otf") format("opentype");
-  font-weight: 400 600;
-  font-style: normal;
-  font-display: swap;
-}
+@media (min-width: 1025px) {
+  @font-face {
+    font-family: "Rodin Pro";
+    src: url("./assets/fonts/RodinPro-DB.otf") format("opentype");
+    font-weight: 400 600;
+    font-style: normal;
+    font-display: swap;
+  }
 
-@font-face {
-  font-family: "Rodin Pro";
-  src: url("./assets/fonts/RodinPro-EB.otf") format("opentype");
-  font-weight: 700 800;
-  font-style: normal;
-  font-display: swap;
-}
+  @font-face {
+    font-family: "Rodin Pro";
+    src: url("./assets/fonts/RodinPro-EB.otf") format("opentype");
+    font-weight: 700 800;
+    font-style: normal;
+    font-display: swap;
+  }
 
-@font-face {
-  font-family: "Rodin Pro";
-  src: url("./assets/fonts/RodinPro-UB.otf") format("opentype");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
+  @font-face {
+    font-family: "Rodin Pro";
+    src: url("./assets/fonts/RodinPro-UB.otf") format("opentype");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+  }
 }
 
 :root {
@@ -2611,7 +2613,7 @@ a[href] {
     --font-display: "Montserrat", sans-serif;
     --font-condensed: "Barlow Condensed", "Montserrat", sans-serif;
     --font-poppins: "Poppins", sans-serif;
-    --mobile-hud-h: 5.75rem;
+    --mobile-hud-h: 7.5rem;
     --mobile-top-bar: 3.75rem;
   }
 
@@ -2738,12 +2740,9 @@ a[href] {
     filter: drop-shadow(0 2px 6px rgba(0, 8, 32, 0.75));
   }
 
-  .option-text {
-    font-size: clamp(3rem, 11vw, 4.1rem) !important;
-  }
-
   /* Shared Subpage Shell */
   .p3r-slink-screen {
+    display: block;
     overflow-y: auto;
     overflow-x: hidden;
     overscroll-behavior: contain;
@@ -2837,7 +2836,7 @@ a[href] {
   }
 
   .p3r-roster-bar {
-    flex: 0 0 17.5rem;
+    flex: 0 0 19rem;
     min-height: 52px;
     margin-left: 0;
     scroll-snap-align: start;
@@ -2861,7 +2860,7 @@ a[href] {
     grid-template-columns: 3.1rem minmax(0, 1fr) auto;
     min-height: 52px;
     gap: 0.65rem;
-    padding-right: 1.1rem;
+    padding-right: 1.85rem;
   }
 
   .p3r-roster-code {
@@ -3298,8 +3297,12 @@ a[href] {
 
 @media (max-width: 1024px) and (max-height: 500px) and (orientation: landscape) {
   :root {
-    --mobile-hud-h: 4.5rem;
-    --mobile-top-bar: 3.25rem;
+    --mobile-hud-h: 6.5rem;
+    --mobile-top-bar: 3.75rem;
+  }
+
+  .p3r-contact-viewport {
+    align-items: flex-start;
   }
 
   .menu-profile-header {
@@ -3316,14 +3319,14 @@ a[href] {
   }
 
   .menu-column {
-    bottom: calc(var(--mobile-hud-h) + var(--safe-bottom) + 0.35rem);
+    bottom: calc(var(--mobile-hud-h) + var(--safe-bottom) + 0.75rem);
   }
 
   .options-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     max-width: 640px;
-    gap: 8px 14px;
+    gap: 12px 18px;
     transform: rotate(-1.5deg);
   }
 
