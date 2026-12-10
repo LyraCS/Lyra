@@ -3,7 +3,7 @@ import profilePhoto from "../assets/profile.webp";
 export const PROFILE = {
   name: "Gemilang Romadhona Putra",
   shortName: "Gemi",
-  role: "Data Engineer / Database & Web Developer",
+  role: "Full-Stack Web Developer & Data Engineer",
   location: "Depok, West Java, Indonesia",
   initials: "GR",
   photoSrc: "",
@@ -449,7 +449,7 @@ export const SKILL_GUIDE = {
 
 export const ABOUT = {
   paragraphs: [
-    "I am Gemilang Romadhona Putra, a data engineer and database and web developer based in Depok, West Java. I graduated in Informatics from Universitas Gunadarma with a focus on web development, databases and AI. I am a BNSP-certified Associate Data Engineer and a laboratory assistant who teaches SQL and database design.",
+    "I am Gemilang Romadhona Putra, a full-stack web developer and data engineer based in Depok, West Java. I graduated in Informatics from Universitas Gunadarma, building end-to-end web applications with Next.js, React, TypeScript, REST APIs, and PostgreSQL alongside AI-powered systems. I am a BNSP-certified Associate Data Engineer and a Lead Lab Assistant teaching SQL, database design, and web development.",
     "On the frontend I care about visual hierarchy, interaction design, micro-interactions, accessibility and clean architecture. I use AI tools to explore, prototype and iterate faster, while the creative and engineering decisions stay mine."
   ],
   quote:
@@ -483,7 +483,7 @@ export const ABOUT_ENTRIES = [
     sections: [
       {
         heading: "Summary",
-        text: "I am Gemilang Romadhona Putra, a data engineer and database and web developer based in Depok, West Java. I graduated in Informatics from Universitas Gunadarma with a focus on web development, databases and AI. I am a BNSP-certified Associate Data Engineer and a laboratory assistant who teaches SQL and database design."
+        text: "I am Gemilang Romadhona Putra, a full-stack web developer and data engineer based in Depok, West Java. I graduated in Informatics from Universitas Gunadarma, building end-to-end web applications with Next.js, React, TypeScript, REST APIs, and PostgreSQL alongside AI-powered systems. I am a BNSP-certified Associate Data Engineer and a Lead Lab Assistant teaching SQL, database design, and web development."
       },
       {
         heading: "Approach",
