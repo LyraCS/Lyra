@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { MOTION, capStagger } from "../config/motion";
-import { PROJECTS_BG_IMAGE } from "../data/assets";
+import { PROJECTS_BG_IMAGE, PROJECTS_BG_IMAGE_ALT, pickRandomBg } from "../data/assets";
 import { PROJECTS } from "../data/content";
 import { useGuide } from "../context/GuideContext";
 import { useDeviceMode } from "../hooks/useDeviceMode";
@@ -59,6 +59,9 @@ export default function ProjectSection({
   const [viewMode, setViewMode] = useState("list"); // "list" | "detail"
   const [detailRowIdx, setDetailRowIdx] = useState(0);
   const [announcement, setAnnouncement] = useState("");
+  const [bgImage] = useState(() =>
+    pickRandomBg(PROJECTS_BG_IMAGE, PROJECTS_BG_IMAGE_ALT)
+  );
   const rowRefs = useRef([]);
   const detailHeadingRef = useRef(null);
   const touchStartRef = useRef(null);
@@ -276,7 +279,7 @@ export default function ProjectSection({
     <SectionShell
       id="project-page"
       ariaLabel={isDetail ? "Project Detail Screen" : "Projects List Screen"}
-      image={PROJECTS_BG_IMAGE}
+      image={bgImage}
       variant="project"
       origin={origin}
       hideHeader

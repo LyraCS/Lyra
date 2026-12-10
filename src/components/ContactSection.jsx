@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { MOTION, capStagger } from "../config/motion";
-import { CONTACT_BG_IMAGE } from "../data/assets";
+import { CONTACT_BG_IMAGE, CONTACT_BG_IMAGE_ALT, pickRandomBg } from "../data/assets";
 import { CONTACT } from "../data/content";
 import { useGuide } from "../context/GuideContext";
 import { useDeviceMode } from "../hooks/useDeviceMode";
@@ -13,6 +13,7 @@ export default function ContactSection({
   onNavSound
 }) {
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const [bgImage] = useState(() => pickRandomBg(CONTACT_BG_IMAGE, CONTACT_BG_IMAGE_ALT));
   const linkRefs = useRef([]);
   const prefersReduced = useReducedMotion();
   const { isTouch } = useDeviceMode();
@@ -80,7 +81,7 @@ export default function ContactSection({
     <SectionShell
       id="contact-page"
       ariaLabel="Contact Mail Screen"
-      image={CONTACT_BG_IMAGE}
+      image={bgImage}
       variant="contact"
       origin={origin}
       hideHeader

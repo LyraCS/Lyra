@@ -170,32 +170,29 @@ export const PROJECTS = [
     screenshots: []
   },
   {
-    name: "Asisten Skripsi Informatika",
-    type: "RAG chatbot",
+    name: "Hercules",
+    type: "Full-stack PWA",
     year: "",
-    summary: "RAG chatbot built for my Informatics thesis",
+    summary: "Offline-first gym tracker for solo and partnered training",
     description:
-      "Asisten Skripsi Informatika is the Retrieval-Augmented Generation chatbot I built for my Informatics thesis at Universitas Gunadarma. It answers questions by retrieving relevant passages from a knowledge base and passing them to a language model, so answers stay grounded in the source material. The app is built with Streamlit, LangChain, ChromaDB and Groq.",
+      "Hercules is a mobile-first, offline-first gym tracking PWA for solo and partnered training. Workouts are logged locally in IndexedDB and synced via a FIFO outbox when a connection returns, alongside a persistent rest timer, 876 seeded exercises, PR tracking, and Visbody PDF body-scan imports. Built as a multi-user system with partner invite codes and shared sessions.",
     stack: [
-      { name: "Python" },
+      { name: "Next.js 16" },
+      { name: "TypeScript" },
       {
-        name: "Streamlit",
-        note: "Web interface for the chatbot."
+        name: "Supabase",
+        note: "Postgres, Auth, and Row Level Security for multi-user sync and partner sharing."
       },
       {
-        name: "LangChain",
-        note: "Connects retrieval and generation."
+        name: "Dexie",
+        note: "Local-first IndexedDB store with a FIFO outbox and custom service worker."
       },
-      {
-        name: "ChromaDB",
-        note: "Vector database for retrieval."
-      },
-      {
-        name: "Groq",
-        note: "Language model inference."
-      }
+      { name: "Tailwind CSS 4" }
     ],
-    links: [],
+    links: [
+      { label: "Live Demo", url: "https://gym-track-omega-ivory.vercel.app" },
+      { label: "Source Code", url: "https://github.com/LyraCS/hercules.app" }
+    ],
     screenshots: []
   }
 ];

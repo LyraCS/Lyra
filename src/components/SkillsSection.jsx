@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { MOTION, capStagger } from "../config/motion";
-import { SKILLS_BG_IMAGE } from "../data/assets";
+import { SKILLS_BG_IMAGE, SKILLS_BG_IMAGE_ALT, pickRandomBg } from "../data/assets";
 import { SKILL_GROUPS, SKILL_TABS } from "../data/content";
 import { useGuide } from "../context/GuideContext";
 import { useDeviceMode } from "../hooks/useDeviceMode";
@@ -52,6 +52,7 @@ export default function SkillsSection({
   const [activeTab, setActiveTab] = useState(validInitialTab);
   const [selectedIdx, setSelectedIdx] = useState(() => parseInitialSkillIndex(initialGroup));
   const [announcement, setAnnouncement] = useState("");
+  const [bgImage] = useState(() => pickRandomBg(SKILLS_BG_IMAGE, SKILLS_BG_IMAGE_ALT));
   const [scrollMetrics, setScrollMetrics] = useState({
     visible: false,
     thumbTopPct: 0,
@@ -298,7 +299,7 @@ export default function SkillsSection({
     <SectionShell
       id="skill-page"
       ariaLabel="Skills Screen"
-      image={SKILLS_BG_IMAGE}
+      image={bgImage}
       variant="skill"
       origin={origin}
       hideHeader

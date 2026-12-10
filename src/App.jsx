@@ -7,7 +7,7 @@ import { useDeviceMode } from "./hooks/useDeviceMode";
 import { useSound } from "./hooks/useSound";
 import bgIntroMp4 from "./assets/bg-intro.mp4";
 import bgLoopMp4 from "./assets/bg-loop.mp4";
-import bgPoster from "./assets/bg-loop-poster.jpg";
+import bgPoster from "./assets/bg-loop-poster.webp";
 import BackgroundVideo from "./components/BackgroundVideo";
 import GuideBar from "./components/GuideBar";
 import LoadingScreen from "./components/LoadingScreen";

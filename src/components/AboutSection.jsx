@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { MOTION, capStagger } from "../config/motion";
-import { ABOUT_BG_IMAGE } from "../data/assets";
+import { ABOUT_BG_IMAGE, ABOUT_BG_IMAGE_ALT, pickRandomBg } from "../data/assets";
 import {
   ABOUT_ENTRIES,
   ABOUT_STATUS_LABELS,
@@ -43,6 +43,7 @@ function PinkChevron({ direction = "up" }) {
 
 export default function AboutSection({ origin, onClose, onNavSound }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [bgImage] = useState(() => pickRandomBg(ABOUT_BG_IMAGE, ABOUT_BG_IMAGE_ALT));
   const [direction, setDirection] = useState(0);
   const [announcement, setAnnouncement] = useState("");
   const listboxRef = useRef(null);
@@ -181,7 +182,7 @@ export default function AboutSection({ origin, onClose, onNavSound }) {
       id="about-page"
       ariaLabel="About Screen"
       title="ABOUT"
-      image={ABOUT_BG_IMAGE}
+      image={bgImage}
       variant="about"
       origin={origin}
       hideHeader
