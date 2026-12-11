@@ -1,0 +1,104 @@
+/* Genuine Amrys font family (Persona 4 Revival UI/Dialogue & Display) */
+@font-face {
+  font-family: "Amrys";
+  src: url("../assets/fonts/Amrys-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amrys";
+  src: url("../assets/fonts/Amrys-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amrys";
+  src: url("../assets/fonts/Amrys-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amrys";
+  src: url("../assets/fonts/Amrys-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amrys";
+  src: url("../assets/fonts/Amrys-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amrys";
+  src: url("../assets/fonts/Amrys-Extrabold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amrys";
+  src: url("../assets/fonts/Amrys-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amrys";
+  src: url("../assets/fonts/Amrys-BlackItalic.woff2") format("woff2");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Measured p4re.jp tokens tuned for sleek Japanese Pop-Editorial */
+:root {
+  --color-bg: #fff300;
+  --color-surface-dark: #1c1c21;
+  --color-surface-dark-2: #28282f;
+  --color-surface-black: #111114;
+  --color-surface-paper: #faf9f5;
+  --color-surface-paper-2: #f1efe7;
+  --color-surface-white: #ffffff;
+  --color-surface-amber: #ffc000;
+  --color-surface-scanline: #d6f000;
+
+  --color-text-ink: #141416;
+  --color-text-charcoal: #2d2d2d;
+  --color-text-muted: #55555c;
+  --color-text-light: #ffffff;
+  --color-text-light-muted: #c9c9d1;
+  --color-text-yellow: #fff300;
+  --color-text-ochre: #5c4700;
+
+  --border-light: rgba(255, 255, 255, 0.14);
+  --border-dark: rgba(20, 20, 22, 0.12);
+
+  /* Deliberate single focus accent (p4re.jp cyan TV signal) */
+  --color-accent-cyan: #00deff;
+
+  --font-display: "Amrys", system-ui, -apple-system, sans-serif;
+  --font-body: "Amrys", system-ui, -apple-system, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-soft: 0 12px 32px rgba(20, 20, 22, 0.12);
+  --shadow-cinematic: 0 24px 60px rgba(0, 0, 0, 0.42);
+  --shadow-cyan: 0 10px 26px rgba(0, 140, 200, 0.32);
+  --shadow-warm: 0 14px 36px rgba(146, 116, 18, 0.16);
+}

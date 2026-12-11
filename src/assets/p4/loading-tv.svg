@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 208" fill="none">
+  <!-- Rabbit-ear antennas -->
+  <path d="M56 14 L84 52 M116 14 L88 52" stroke="#FFF300" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="54" cy="12" r="6" fill="#00DEFF"/>
+  <circle cx="118" cy="12" r="6" fill="#00DEFF"/>
+  <!-- Outer CRT cabinet -->
+  <rect x="12" y="52" width="148" height="128" rx="22" fill="#1C1C21" stroke="#FFF300" stroke-width="6"/>
+  <!-- Glowing Midnight Channel screen -->
+  <rect x="26" y="68" width="102" height="96" rx="14" fill="#0038A8" stroke="#00DEFF" stroke-width="3"/>
+  <!-- Horizontal power-on scan beam -->
+  <rect x="30" y="110" width="94" height="12" rx="6" fill="#00DEFF" opacity="0.9"/>
+  <rect x="36" y="114" width="82" height="4" rx="2" fill="#FFFFFF"/>
+  <!-- SMPTE mini signal bar -->
+  <g transform="translate(36, 78)">
+    <rect width="12" height="6" fill="#FFF300"/>
+    <rect x="12" width="12" height="6" fill="#00DEFF"/>
+    <rect x="24" width="12" height="6" fill="#00E676"/>
+    <rect x="36" width="12" height="6" fill="#FF1744"/>
+  </g>
+  <!-- Dials & speaker grille -->
+  <circle cx="143" cy="86" r="7" fill="#FFF300"/>
+  <circle cx="143" cy="108" r="7" fill="#00DEFF"/>
+  <rect x="137" y="128" width="12" height="4" rx="2" fill="#FFF300" opacity="0.65"/>
+  <rect x="137" y="138" width="12" height="4" rx="2" fill="#FFF300" opacity="0.65"/>
+  <rect x="137" y="148" width="12" height="4" rx="2" fill="#FFF300" opacity="0.65"/>
+  <!-- TV stand legs -->
+  <path d="M44 180 L34 198 M128 180 L138 198" stroke="#FFF300" stroke-width="7" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" fill="none">
+  <defs>
+    <pattern id="lime-scan" width="8" height="6" patternUnits="userSpaceOnUse">
+      <rect width="8" height="3" fill="#5DAE00"/>
+      <rect y="3" width="8" height="1" fill="#2F8F46" fill-opacity="0.45"/>
+    </pattern>
+  </defs>
+  <g fill="url(#lime-scan)" stroke="url(#lime-scan)">
+    <!-- Broadcast tower & utility poles silhouette -->
+    <rect x="92" y="26" width="12" height="294" stroke="none"/>
+    <rect x="44" y="64" width="108" height="8" stroke="none"/>
+    <rect x="56" y="102" width="84" height="7" stroke="none"/>
+    <polygon points="1030,12 1054,320 1006,320" stroke="none"/>
+    <rect x="978" y="76" width="104" height="9" stroke="none"/>
+    <rect x="990" y="128" width="80" height="8" stroke="none"/>
+    <rect x="580" y="110" width="9" height="210" stroke="none"/>
+    <rect x="545" y="140" width="79" height="6" stroke="none"/>
+    <!-- Sweeping power lines -->
+    <path d="M0 78 Q 310 156, 584 143 T 1200 94" stroke-width="3.5" fill="none"/>
+    <path d="M0 112 Q 310 192, 584 166 T 1200 132" stroke-width="3" fill="none"/>
+    <!-- Stylized TV-town rooftops -->
+    <rect x="740" y="210" width="120" height="110" stroke="none"/>
+    <polygon points="732,210 800,164 868,210" stroke="none"/>
+    <rect x="220" y="236" width="140" height="84" stroke="none"/>
+  </g>
+</svg>

@@ -1,7 +1,5 @@
 node_modules/
 dist/
-.mobile-audit/
+.antislop-pixel/
 .DS_Store
-video/
-reference/
 *.log
