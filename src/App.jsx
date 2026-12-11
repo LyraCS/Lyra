@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Header from "./components/Header";
 import LoadingIntro from "./components/LoadingIntro";
 import ProjectsSection from "./components/ProjectsSection";
@@ -10,12 +11,15 @@ import heroSkyBg from "./assets/p4/hero-sky-bg.webp";
 import heroSlashTop from "./assets/p4/hero-slash-top.svg";
 import decoFlowerRgb from "./assets/p4/deco-flower-rgb.svg";
 import decoFlowerAmber from "./assets/p4/deco-flower-amber.svg";
+import decoFlowerInk from "./assets/p4/deco-flower-ink.svg";
 import decoGlasses from "./assets/p4/deco-glasses.svg";
 import iconCrtTv from "./assets/p4/icon-crt-tv.svg";
 
 const SMPTE_COLORS = ["#fff300", "#00deff", "#00e676", "#ff1e56", "#ffc000", "#ffffff"];
 
 export default function App() {
+  const [selectedProjectId, setSelectedProjectId] = useState(PROJECTS[0].id);
+
   return (
     <>
       <LoadingIntro />
@@ -120,6 +124,14 @@ export default function App() {
           </div>
 
           <img
+            src={decoFlowerInk}
+            alt=""
+            aria-hidden="true"
+            width="140"
+            height="140"
+            className="hero__flower-ink p4-flower p4-flower--ccw-fast"
+          />
+          <img
             src={decoFlowerAmber}
             alt=""
             aria-hidden="true"
@@ -141,7 +153,12 @@ export default function App() {
               <span className="hero-tv-strip__label">Featured Broadcasts</span>
               <div className="hero-tv-strip__links">
                 {PROJECTS.map((project) => (
-                  <a key={project.id} href="#projects" className="tv-chip">
+                  <a
+                    key={project.id}
+                    href="#projects"
+                    className="tv-chip"
+                    onClick={() => setSelectedProjectId(project.id)}
+                  >
                     <span>{project.code}</span>
                     <span>{project.name}</span>
                   </a>
@@ -151,7 +168,10 @@ export default function App() {
           </div>
         </section>
 
-        <ProjectsSection />
+        <ProjectsSection
+          selectedId={selectedProjectId}
+          onSelectProject={setSelectedProjectId}
+        />
         <SkillsSection />
         <AboutSection />
         <SpecSection />

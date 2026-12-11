@@ -1,6 +1,8 @@
 import { PROFILE_SPEC } from "../data/portfolio";
 import { useRevealOnScroll } from "../hooks/useRevealOnScroll";
 import specBg from "../assets/p4/spec-bg.webp";
+import decoFlowerInk from "../assets/p4/deco-flower-ink.svg";
+import decoFlowerAmber from "../assets/p4/deco-flower-amber.svg";
 
 export default function SpecSection() {
   const [headingRef, revealed] = useRevealOnScroll();
@@ -20,6 +22,24 @@ export default function SpecSection() {
         <span className="p4-watermark" aria-hidden="true">
           Spec
         </span>
+        <img
+          src={decoFlowerAmber}
+          alt=""
+          aria-hidden="true"
+          width="140"
+          height="140"
+          loading="lazy"
+          className="spec__flower-amber p4-flower p4-flower--cw-fast"
+        />
+        <img
+          src={decoFlowerInk}
+          alt=""
+          aria-hidden="true"
+          width="140"
+          height="140"
+          loading="lazy"
+          className="spec__flower-ink p4-flower p4-flower--ccw-slow"
+        />
 
         <div className="container">
           <div className="section-head">

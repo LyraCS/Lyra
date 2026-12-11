@@ -2,6 +2,8 @@ import { useState } from "react";
 import { CONTACT, PROFILE } from "../data/portfolio";
 import { useRevealOnScroll } from "../hooks/useRevealOnScroll";
 import contactBg from "../assets/p4/contact-bg.webp";
+import decoFlowerRgb from "../assets/p4/deco-flower-rgb.svg";
+import decoFlowerAmber from "../assets/p4/deco-flower-amber.svg";
 
 export default function ContactSection() {
   const [headingRef, revealed] = useRevealOnScroll();
@@ -32,6 +34,24 @@ export default function ContactSection() {
         <span className="p4-watermark p4-watermark--dark" aria-hidden="true">
           Contact
         </span>
+        <img
+          src={decoFlowerRgb}
+          alt=""
+          aria-hidden="true"
+          width="220"
+          height="220"
+          loading="lazy"
+          className="contact__flower-rgb p4-flower p4-flower--cw-slow"
+        />
+        <img
+          src={decoFlowerAmber}
+          alt=""
+          aria-hidden="true"
+          width="140"
+          height="140"
+          loading="lazy"
+          className="contact__flower-amber p4-flower p4-flower--ccw-fast"
+        />
 
         <div className="container">
           <div className="section-head">

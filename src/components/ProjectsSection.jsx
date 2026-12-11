@@ -2,12 +2,19 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { PROJECT_FILTERS, PROJECTS } from "../data/portfolio";
 import { useRevealOnScroll } from "../hooks/useRevealOnScroll";
 import projectsTvBg from "../assets/p4/projects-tv-bg.webp";
+import decoFlowerRgb from "../assets/p4/deco-flower-rgb.svg";
+import decoFlowerAmber from "../assets/p4/deco-flower-amber.svg";
 
-export default function ProjectsSection() {
+export default function ProjectsSection({ selectedId: controlledId, onSelectProject }) {
   const [headingRef, revealed] = useRevealOnScroll();
   const [activeFilter, setActiveFilter] = useState("all");
   const [query, setQuery] = useState("");
-  const [selectedId, setSelectedId] = useState(PROJECTS[0].id);
+  const [internalId, setInternalId] = useState(PROJECTS[0].id);
+  const selectedId = controlledId ?? internalId;
+  const setSelectedId = (id) => {
+    setInternalId(id);
+    onSelectProject?.(id);
+  };
   const [modalProject, setModalProject] = useState(null);
   const lastTriggerRef = useRef(null);
   const modalCloseRef = useRef(null);
@@ -84,6 +91,24 @@ export default function ProjectsSection() {
       <span className="p4-watermark p4-watermark--dark" aria-hidden="true">
         Projects
       </span>
+      <img
+        src={decoFlowerRgb}
+        alt=""
+        aria-hidden="true"
+        width="220"
+        height="220"
+        loading="lazy"
+        className="projects__flower-rgb p4-flower p4-flower--ccw-slow"
+      />
+      <img
+        src={decoFlowerAmber}
+        alt=""
+        aria-hidden="true"
+        width="140"
+        height="140"
+        loading="lazy"
+        className="projects__flower-amber p4-flower p4-flower--cw-fast"
+      />
 
       <div className="container">
         <div className="section-head">
