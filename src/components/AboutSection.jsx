@@ -97,21 +97,62 @@ export default function AboutSection() {
                           {entry.period} ({entry.status})
                         </span>
                       </span>
-                      <span aria-hidden="true">{isOpen ? "Hide" : "Open"}</span>
+                      <span className="exp-trigger__action" aria-hidden="true">
+                        <span>{isOpen ? "Hide" : "Open"}</span>
+                        <span className="icon-swap" data-active={isOpen ? "b" : "a"}>
+                          <svg className="icon-swap__a" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                            <path d="M8 3v10M3 8h10" />
+                          </svg>
+                          <svg className="icon-swap__b" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                            <path d="M3 8h10" />
+                          </svg>
+                        </span>
+                      </span>
                     </button>
 
-                    {isOpen && (
-                      <div id={panelId} className="exp-body">
-                        <p style={{ marginTop: "0.85rem" }}>{entry.overview}</p>
-                        <ul style={{ paddingLeft: "1.2rem", marginBottom: 0 }}>
-                          {entry.highlights.map((item) => (
-                            <li key={item} style={{ marginBottom: "0.35rem" }}>
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
+                    <div id={panelId} className="exp-collapse" data-open={isOpen ? "true" : "false"} aria-hidden={!isOpen}>
+                      <div className="exp-collapse__inner">
+                        <div className="exp-body">
+                          <p style={{ marginTop: "0.85rem" }}>{entry.overview}</p>
+                          <ul style={{ paddingLeft: "1.2rem", marginBottom: 0 }}>
+                            {entry.highlights.map((item) => (
+                              <li key={item} style={{ marginBottom: "0.35rem" }}>
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                          {entry.documents?.length > 0 && (
+                            <div className="exp-docs" aria-label={`${entry.name} certificates`}>
+                              {entry.documents.map((doc) => (
+                                <a
+                                  key={doc.label}
+                                  href={doc.href}
+                                  target="_blank"
+                                  rel="noreferrer"
+                                  className="exp-doc-link"
+                                >
+                                  <svg
+                                    width="14"
+                                    height="14"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    strokeWidth="2.2"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    aria-hidden="true"
+                                  >
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                  </svg>
+                                  <span>{doc.label}</span>
+                                </a>
+                              ))}
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    )}
+                    </div>
                   </article>
                 );
               })}

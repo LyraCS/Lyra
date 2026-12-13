@@ -86,8 +86,10 @@
   --border-light: rgba(255, 255, 255, 0.14);
   --border-dark: rgba(20, 20, 22, 0.12);
 
-  /* Deliberate single focus accent (p4re.jp cyan TV signal) */
+  /* Deliberate Persona 4 broadcast accents (p4re.jp SMPTE spectrum) */
   --color-accent-cyan: #00deff;
+  --color-accent-red: #ff1e56;
+  --color-accent-green: #00e676;
 
   --font-display: "Amrys", system-ui, -apple-system, sans-serif;
   --font-body: "Amrys", system-ui, -apple-system, sans-serif;

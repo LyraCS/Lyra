@@ -1,9 +1,15 @@
-import profilePhoto from "../assets/profile.webp";
+import profilePhoto from "../assets/pasfoto.jpg";
 import herculesShot from "../assets/projects/hercules.webp";
 import legaloneShot from "../assets/projects/legalone.webp";
 import izinIujpShot from "../assets/projects/izin-iujp.webp";
 import atlasShot from "../assets/projects/atlas.webp";
 import athenaeumShot from "../assets/projects/athenaeum.webp";
+import sertifLspPdf from "../assets/ceritificates/Sertif LSP.pdf";
+import ijazahPdf from "../assets/ceritificates/Ijazah.pdf";
+import transkripNilaiPdf from "../assets/ceritificates/Transkrip Nilai.pdf";
+import dbmsBasicsPdf from "../assets/ceritificates/Database Management System Basics.pdf";
+import dbFundamentalsPdf from "../assets/ceritificates/Database Systems Fundamentals.pdf";
+import advDbPdf from "../assets/ceritificates/Advanced Database Systems.pdf";
 
 export const PROFILE = {
   name: "Gemilang Romadhona Putra",
@@ -14,8 +20,8 @@ export const PROFILE = {
   photo: {
     src: profilePhoto,
     alt: "Portrait of Gemilang Romadhona Putra",
-    width: 720,
-    height: 960
+    width: 559,
+    height: 840
   },
   summary:
     "Informatics graduate from Universitas Gunadarma building end-to-end web applications with Next.js, React, TypeScript, REST APIs, and PostgreSQL alongside AI-powered systems. BNSP-certified Associate Data Engineer and Lead Lab Assistant teaching SQL, database design, and web development.",
@@ -355,7 +361,8 @@ export const EXPERIENCE = [
       "Using SQL for querying and manipulation",
       "Managing reference, master data, and metadata",
       "Building data integrations"
-    ]
+    ],
+    documents: [{ label: "BNSP Certificate (PDF)", href: sertifLspPdf }]
   },
   {
     no: "03",
@@ -368,6 +375,10 @@ export const EXPERIENCE = [
       "Thesis: RAG chatbot \"Asisten Skripsi Informatika\" (Python, LangChain, ChromaDB, Groq, Streamlit)",
       "Scientific paper: real-time fire detection using CNN and YOLO",
       "Core focus: web development, databases, and AI systems"
+    ],
+    documents: [
+      { label: "Ijazah / Degree Certificate (PDF)", href: ijazahPdf },
+      { label: "Academic Transcript / Transkrip Nilai (PDF)", href: transkripNilaiPdf }
     ]
   },
   {
@@ -394,6 +405,11 @@ export const EXPERIENCE = [
       "Database Management System Basics (Aug 2023)",
       "Database Systems Fundamentals (Sep 2025)",
       "Advanced Database Systems (May - Jun 2026)"
+    ],
+    documents: [
+      { label: "DBMS Basics (PDF)", href: dbmsBasicsPdf },
+      { label: "DB Systems Fundamentals (PDF)", href: dbFundamentalsPdf },
+      { label: "Advanced DB Systems (PDF)", href: advDbPdf }
     ]
   }
 ];

@@ -26,7 +26,7 @@ export default function LoadingIntro() {
       // ignore storage failures
     }
     setLeaving(true);
-    window.setTimeout(() => setVisible(false), 340);
+    window.setTimeout(() => setVisible(false), 220);
   };
 
   useEffect(() => {

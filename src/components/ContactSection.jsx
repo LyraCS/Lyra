@@ -66,8 +66,21 @@ export default function ContactSection() {
                 Direct Channels
               </h2>
             </div>
-            <button type="button" className="btn btn--yellow" onClick={handleCopyEmail}>
-              {copied ? "Email Copied" : "Copy Email Address"}
+            <button
+              type="button"
+              className={`btn btn--yellow${copied ? " btn--confirm" : ""}`}
+              onClick={handleCopyEmail}
+            >
+              <span className="icon-swap" data-active={copied ? "b" : "a"} aria-hidden="true">
+                <svg className="icon-swap__a" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <svg className="icon-swap__b" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span>{copied ? "Email Copied" : "Copy Email Address"}</span>
             </button>
           </div>
 
@@ -97,7 +110,10 @@ export default function ContactSection() {
           <span>
             {PROFILE.name} ({PROFILE.location})
           </span>
-          <span>Built with React 19, Vite 6, and measured p4re.jp tokens.</span>
+          <span className="site-footer__credit">
+            Persona 4 aesthetic tribute inspired by ATLUS / SEGA. Personal non-commercial
+            portfolio.
+          </span>
         </div>
       </footer>
     </>
